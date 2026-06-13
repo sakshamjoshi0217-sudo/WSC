@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaHarvest Water Savings Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero-panel">
+      <nav class="brand-bar" aria-label="AquaHarvest">
+        <a class="brand" href="#" aria-label="AquaHarvest home">
+          <span class="logo-mark" aria-hidden="true">
+            <span class="logo-drop"></span>
+            A
+          </span>
+          <span>
+            <span class="brand-name">AquaHarvest</span>
+            <span class="brand-line">Smart hydroponic water intelligence</span>
+          </span>
+        </a>
+      </nav>
+
+      <div class="hero-grid">
+        <section class="intro">
+          <p class="eyebrow">Soil farming vs hydroponics</p>
+          <h1>See how much water your harvest can save.</h1>
+          <p>
+            Pick a crop, enter your plant count, and compare traditional soil
+            farming with AquaHarvest-style hydroponics using simple per-plant
+            water presets.
+          </p>
+        </section>
+
+        <section class="calculator-card" aria-label="Water savings calculator">
+          <div class="form-grid">
+            <label for="cropSelect">
+              Crop
+              <select id="cropSelect">
+                <option value="lettuce">Lettuce</option>
+                <option value="basil">Basil</option>
+                <option value="tomatoes">Cherry Tomatoes</option>
+                <option value="spinach">Spinach</option>
+                <option value="mint">Mint</option>
+                <option value="strawberries">Strawberries</option>
+              </select>
+            </label>
+
+            <label for="plantCount">
+              Number of plants
+              <input id="plantCount" type="number" min="1" value="120" />
+            </label>
+          </div>
+
+          <button class="calculate-btn" type="button">Calculate Savings</button>
+        </section>
+      </div>
+    </section>
+
+    <section class="results-section" aria-live="polite">
+      <div class="stats-grid">
+        <article class="stat-card soil-card">
+          <span>Soil farming uses</span>
+          <strong id="soilLitres">0 L</strong>
+        </article>
+
+        <article class="stat-card hydro-card">
+          <span>Hydroponics uses</span>
+          <strong id="hydroLitres">0 L</strong>
+        </article>
+
+        <article class="stat-card saved-card">
+          <span>Water saved</span>
+          <strong id="savedLitres">0 L</strong>
+        </article>
+      </div>
+
+      <section class="bar-card" aria-label="Water use comparison chart">
+        <div class="bar-heading">
+          <div>
+            <p class="section-kicker">Bar comparison</p>
+            <h2>Litres Used</h2>
+          </div>
+          <p id="cropNote">Preset: Lettuce uses 25 L per plant in soil farming.</p>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label">
+            <strong>Soil</strong>
+            <span id="soilBarValue">0 L</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill soil-fill" id="soilBar"></div>
+          </div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label">
+            <strong>Hydro</strong>
+            <span id="hydroBarValue">0 L</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill hydro-fill" id="hydroBar"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="punch-card">
+        <p id="punchLine">That's enough drinking water for 0 days!</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
